@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SentinelShield | SOC Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #0b1220;
+  color: #e5e7eb;
+}
+
+header {
+  padding: 16px 40px;
+  background: #020617;
+  border-bottom: 1px solid #1f2937;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.card {
+  background: #111827;
+  border: 1px solid #1f2937;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.kpi {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.table th, .table td {
+  padding: 10px;
+  border-bottom: 1px solid #1f2937;
+  text-align: left;
+}
+
+.table th {
+  color: #9ca3af;
+}
+
+canvas {
+  max-height: 260px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>Security Operations Center Dashboard</h2>
+</header>
+
+<div class="container">
+
+  <!-- KPI ROW -->
+  <div class="grid">
+    <div class="card">
+      <h4>Total Threats</h4>
+      <div class="kpi" id="total">0</div>
+    </div>
+
+    <div class="card">
+      <h4>Average Threats / Day</h4>
+      <div class="kpi" id="avg">0</div>
+    </div>
+
+    <div class="card">
+      <h4>Threat Distribution</h4>
+      <canvas id="pie"></canvas>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- CHART ROW -->
+  <div class="grid">
+    <div class="card">
+      <h4>Top Threat Types</h4>
+      <canvas id="bar"></canvas>
+    </div>
+
+    <div class="card" style="grid-column: span 2;">
+      <h4>Threats Over Time</h4>
+      <canvas id="line"></canvas>
+    </div>
+  </div>
+
+  <br>
+
+  <!-- IP TABLE -->
+  <div class="card">
+    <h4>Per-IP Analytics</h4>
+    <table class="table">
+      <thead>
+        <tr>
+          <th>IP Address</th>
+          <th>Total Requests</th>
+          <th>Blocked</th>
+          <th>Top Attack</th>
+        </tr>
+      </thead>
+      <tbody id="ipTable"></tbody>
+    </table>
+  </div>
+
+</div>
+
+<script>
+fetch('/api/dashboard')
+.then(r => r.json())
+.then(d => {
+  document.getElementById('total').innerText = d.total;
+  document.getElementById('avg').innerText = d.average;
+
+  new Chart(document.getElementById('bar'), {
+    type: 'bar',
+    data: {
+      labels: Object.keys(d.attacks),
+      datasets: [{ data: Object.values(d.attacks), backgroundColor: '#3b82f6' }]
+    },
+    options: { maintainAspectRatio: false }
+  });
+
+  new Chart(document.getElementById('pie'), {
+    type: 'doughnut',
+    data: {
+      labels: Object.keys(d.attacks),
+      datasets: [{ data: Object.values(d.attacks) }]
+    },
+    options: { maintainAspectRatio: false }
+  });
+
+  new Chart(document.getElementById('line'), {
+    type: 'line',
+    data: {
+      labels: Object.keys(d.timeline),
+      datasets: [{ data: Object.values(d.timeline), borderColor: '#22c55e', fill: false }]
+    },
+    options: { maintainAspectRatio: false }
+  });
+});
+
+fetch('/api/ip-analytics')
+.then(r => r.json())
+.then(data => {
+  const table = document.getElementById("ipTable");
+  data.forEach(ip => {
+    table.innerHTML += `
+      <tr>
+        <td>${ip.ip}</td>
+        <td>${ip.total}</td>
+        <td style="color:#ef4444">${ip.blocked}</td>
+        <td>${ip.top_attack}</td>
+      </tr>
+    `;
+  });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,7 @@
+{"source_ip": "127.0.0.1", "endpoint": "/web-test", "attack_type": "NONE", "risk_score": 0, "decision": "ALLOWED", "timestamp": "2026-01-22T17:58:54.695885Z"}
+{"source_ip": "127.0.0.1", "endpoint": "/inspect", "attack_type": "NONE", "risk_score": 0, "decision": "ALLOWED", "timestamp": "2026-01-22T18:09:47.035814Z"}
+{"source_ip": "127.0.0.1", "endpoint": "/inspect", "attack_type": "NONE", "risk_score": 0, "decision": "ALLOWED", "timestamp": "2026-01-22T18:14:56.519531Z"}
+{"source_ip": "127.0.0.1", "endpoint": "/inspect", "attack_type": "NONE", "risk_score": 0, "decision": "ALLOWED", "timestamp": "2026-01-22T18:17:56.313192Z"}
+{"source_ip": "127.0.0.1", "attack_type": "NONE", "risk": 0, "decision": "ALLOWED", "timestamp": "2026-01-22T18:39:44.019081"}
+{"source_ip": "127.0.0.1", "attack_type": "NONE", "risk": 0, "decision": "ALLOWED", "timestamp": "2026-01-22T18:43:58.436465"}
+{"source_ip": "127.0.0.1", "attack_type": "NONE", "risk": 0, "decision": "ALLOWED", "timestamp": "2026-01-24T04:28:58.301955"}
